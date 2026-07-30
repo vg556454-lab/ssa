@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light">
+    <title>oficial</title>
+</head>
+<style>
+    body{
+        background-color:rgb(26, 26, 26);
+        font-family:arial;
+        margin:0;
+    }
+    
+    .card1 h1{
+        color:white;
+        font-size:clamp(25px, 5vw, 30px);
+        margin:-5px auto 15px;
+    }
+
+    .card1 p{
+        color:white;
+        font-size:clamp(16px, 6vw, 19px);
+        margin:-10px auto 20px;
+    }
+
+    .hero{
+        display:flex;
+        margin:20px auto 5px;
+        width:80%;
+        min-width:200px;
+        max-width:1000px;
+        background-color:rgb(44, 44, 44);
+        padding:18px 10px 0px 7px; 
+        gap:15px;
+        border-radius:10px;
+    }
+
+    @media(max-width:600px){
+        .hero{
+            box-sizing:border-box;
+            width:100%;
+            background-color:rgba(128, 128, 128, 0);
+        }
+    }
+
+    .hero img{
+        width:clamp(60px, 10vw, 100px);
+        height:clamp(55px, 10vw, 90px);
+        border-radius:20px;
+    }
+
+    .card4{
+        background-color:rgb(17, 17, 17);
+        width:100%;
+        margin:-20px auto 10px;
+        padding:5px 20px;
+        box-sizing:border-box;
+    }
+
+    .card4 h1{
+        color:white;
+        font-family:Georgia;
+        font-size:clamp(17px, 3vw 40px);
+        text-align:center;
+    }
+
+    @media(max-width:768px){
+        .card4 h1{
+            text-align:left;
+        }
+    }
+
+    .card2{
+        min-width:200px;
+        max-width:1000px;
+        display:flex;
+        justify-content:center;
+        margin:10px auto;
+    }
+
+    .card2 a{
+        width:60%;
+        padding:12px;
+        border-radius:10px;
+        border:none;
+        cursor:pointer;
+        margin:auto;
+        display:block;
+        max-width:400px;
+        min-width:140px;
+        font-size: clamp(16px, 3vw, 15px); 
+        background-color:rgb(197, 211, 0);
+        color:rgb(0, 0, 0);
+        transition:0.7s;
+        text-decoration:none;
+        text-align:center;
+    }
+
+    a:hover{
+        background-color:rgb(211, 248, 0);
+        transform:scale(1.02);
+    }
+
+    .galeria{
+        display:flex;
+        gap:10px;
+        justify-content:center;
+        margin:20px auto;
+        overflow-x:auto;
+        margin:auto 20px;
+    }
+
+    @media(max-width:1300px){
+        .galeria{
+        overflow-x:auto;
+        justify-content:flex-start;
+        }
+    }
+
+    @media(hover:none){
+        .galeria{
+            scrollbar-width:none;
+        }
+
+        .galeria::-webkit-scrollbar{
+            display:flex;
+        }
+    }
+
+    .galeria img{
+        width:clamp(200px, 100vw, 200px);
+        border-radius:10px;
+    }
+
+    .sobre{
+        max-width:1200px;
+        width:90%;
+        margin:auto;
+        text-align:center;
+    }
+
+    @media(max-width:768px){
+        .sobre{
+            text-align:left;
+        }
+    }
+
+    .sobre h2{
+       color:white;
+       font-size:clamp(23px, 3.5vw, 30px);
+    }
+
+    .sobre p{
+        color:white;
+        font-size:clamp(16px, 5vw, 18px)
+    }
+
+    .serviços{
+        display:flex;
+        gap:10px;
+        flex-wrap:wrap;
+        max-width:1000px;
+        display:flex;
+        margin:20px auto 50px;
+    }
+
+    .serviço{
+        background-color:rgb(44, 44, 44);
+        border-radius:7px;
+        width:35%;
+        max-width:300px;
+        min-width:100px;
+        text-align:center;
+        margin:auto;
+        flex-grow:3;
+        flex-basis:200;
+    }
+
+    .serviços h3{
+        color:white;
+        margin:5px auto -10px;
+    }
+
+    .serviços p{
+        color:white;
+        margin:10px auto 7px;
+    }
+
+    .horários{
+        background-color:rgb(44, 44, 44);
+        border-radius:10px;
+        padding:5px 15px;
+        margin:20px auto;
+        width:clamp(200px, 90%, 510px);
+    }
+
+    .linha{
+        display:flex;
+        justify-content:space-between;
+        margin:20px auto;
+        color:white;
+        font-size:clamp(16px, 5vw 18px);
+    }
+
+    .avaliações{
+        margin-top:-10px;
+        width:90%;
+        margin:20px auto 40px;
+    }
+
+    .avaliaçao{
+        background-color:rgb(44, 44, 44);
+        padding:1px 15px;
+        border-radius:10px;
+        max-width:500px;
+        margin-bottom:15px;
+        width:90%;
+        margin:0 auto 15px;
+    }
+
+    .avaliaçao h3{
+        color:white;
+        margin-bottom:5px;
+    }
+
+    .avaliaçao p{
+        color:white;
+        margin-top:0;
+    }
+
+    .linha{
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        margin-bottom:5px;
+    }
+
+    .linha h3{
+        margin:0;
+        color:white;
+    }
+
+    .linha span{
+        color:white;
+        font-size:clamp(16px, 5vw, 18px);
+    }
+
+    footer{
+        margin-top:50px;
+        padding:5px 15px;
+        background-color:rgb(44, 44, 44);
+        text-align:center;
+    }
+
+    footer p{
+        color:rgb(180, 180, 180);
+        margin:5px 0;
+    }
+</style>
+<body>
+    <div class="card4">
+        <h1>BarberStyle</h1>
+    </div>
+
+   <div class="hero">
+       <img src="foto10.jpg">
+       <div class="card1">
+    <h1>Sua barbearia</h1>
+    <p>Avenida Noe Mendes-Teresina Pi</p>
+    <p>⭐ 5.0</p> 
+    <p>🏪 Aberto agora </p>
+    </div>
+   </div>
+   <div class="card2">
+    <a href="https://wa.me/5586995070074?text=Olá!%20Gostaria%20de%20agendar%20um%20horário."
+      target="-blank">
+    Agendar um horário
+    </a>
+   </div>
+
+   <div class="sobre">
+    <h2>Galeria</h2>
+   </div>
+
+   <div class="galeria">
+    <img src="galeria4.jpg">
+    <img src="galeria1.jpg">
+    <img src="galeria3.jpg">
+    <img src="galeria6.jpg">
+    <img src="galeria5.jpg">
+    <img src="galeria2.jpg">
+   </div>
+
+   <div class="sobre">
+    <h2>Sobre Nós</h2>
+    <p>Nascemos da paixão pela cutelaria tradicional e pelo desejo de 
+    resgatar o verdadeiro ritual do cuidado masculino. O que começou 
+    como um pequeno sonho de família entre tesouras antigas e navais 
+    cresceu sem perder a essência. Hoje, unimos essa herança clássica 
+    ás técnicas mais modernas do mercado. Somos o refúgio perfeito para 
+    o homem que valoriza o seu estilo, a sua autoestima e o seu tempo. 
+    Criamos um espaço focado no bem-estar e no estilo do homem contemporâneo. 
+    Nosso objetivo é entregar cortes precisos e barbas bem alinhadas, 
+    unindo técnicas clássicas às tendências atuais</p>
+   </div>
+
+   <div class="sobre">
+    <h2>Serviços</h2>
+   </div>
+
+   <div class="serviços">
+    <div class="serviço">
+        <h3>Corte</h3>
+        <p>R$ 30,00</p>
+    </div>
+
+    <div class="serviço">
+        <h3>Barba</h3>
+        <p>R$ 10,00</p>
+    </div>
+
+    <div class="serviço">
+        <h3>Nevou</h3>
+        <p>R$ 50,00</p>
+    </div>
+
+    <div class="serviço">
+        <h3>Pezinho</h3>
+        <p>R$ 10,00</p>
+    </div>
+
+    <div class="serviço">
+        <h3>Sobrancelha</h3>
+        <p>R$ 10,00</p>
+    </div>
+
+    <div class="serviço">
+        <h3>Pigmentação</h3>
+        <p>R$ 40,00</p>
+    </div>
+   </div>
+
+   <div class="sobre">
+    <h2>Horários</h2>
+   </div>
+   <div class="horários">
+        <div class="linha">
+        <span>Segunda feira</span>
+        <span>09:00-19:00</span>
+        </div>
+
+        <div class="linha">
+        <span>Terça feira</span>
+        <span>09:00-19:00</span>
+        </div>
+
+        <div class="linha">
+        <span>Quarta feira</span>
+        <span>09:00-19:00</span>
+        </div>
+
+        <div class="linha">
+            <span>Quinta feira</span>
+            <span>09:00-19:00</span>
+        </div>
+
+        <div class="linha">
+            <span>Sexta feira</span>
+            <span>09:00-19:00</span>
+        </div>
+
+        <div class="linha">
+            <span>Sábado</span>
+            <span>09:00-18:00</span>
+        </div>
+
+        <div class="linha">
+            <span>Domingo</span>
+            <span>Fechado</span>
+        </div>
+   </div>
+
+   <div class="sobre">
+    <h2>Avaliações</h2>
+   </div>
+
+   <div class="avaliações">
+    <div class="avaliaçao">
+        <div class="linha">
+        <h3>João Silva</h3>
+        <span>15/07/2025</span>
+        </div>
+
+        <p>⭐⭐⭐⭐⭐</p>
+        <p>Ótimo atendimento.</p>
+    </div>
+
+    <div class="avaliaçao">
+        <div class="linha">
+            <h3>José Carlos</h3>
+            <span>28/11/2025</span>
+        </div>
+
+        <p>⭐⭐⭐⭐⭐</p>
+        <p>Atendimento rápido e de qualidade.</p>
+    </div>
+
+    <div class="avaliaçao">
+        <div class="linha">
+        <h3>Lucas Martins</h3>
+        <span>05/01/2026</span>
+        </div>
+
+        <p>⭐⭐⭐⭐⭐</p>
+        <p>Sai satisfeito com o corte.</p>
+    </div>
+
+    <div class="avaliaçao">
+        <div class="linha">
+        <h3>Gabriel de Sousa</h3>
+        <span>19/03/2026</span>
+        </div>
+
+        <p>⭐⭐⭐⭐⭐</p>
+        <p>Òtimo atendimento. Conversa agradavel.</p>
+    </div>
+   </div>
+
+   <footer>
+    <p>@ 2026 BarberStyle. Todos os diretitos reservdos</p>
+   </footer>
+</body>
+</html>
